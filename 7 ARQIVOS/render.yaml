@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tchambuquan
+    runtime: static
+    buildCommand: echo ok
+    staticPublishPath: .
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /*.webmanifest
+        name: Content-Type
+        value: application/manifest+json
+      - path: /*.webmanifest
+        name: Cache-Control
+        value: no-cache
